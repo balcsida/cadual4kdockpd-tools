@@ -229,6 +229,16 @@ Read: the TPS65982 datasheet (SLVSD02E), "TPS6598x FW Update From Embedded Contr
 (SLVC639D: Python scripts, described in SLVA701). The scripts' headers allow redistribution and use with
 or without modification.
 
+**The chip.** The dock's firmware names its controller TPS65983B, not TPS65982 as earlier notes here
+said: `TPS65983B` at 0x282F in the configuration block (inside the range read byte-exact from the
+dock), and `TPS65983 HW     FW0001.38.06 ZTBT1` in the application. The management chip's firmware in
+the Cable Matters updater logs `TPS65983B PD1 'PASS'`. The only 65982 references are the link to TI's
+TPS65982 product page in the same configuration block and a `TPS65982_Initial` log string. The marking
+on the chip has not been checked. The documents above are the TPS65982's; the TPS65983B is its
+successor, and the register values decoded below fit their layout. The file names
+`tps65982-image-1.38.6.bin` and `seg5-ti-tps65982-image.bin` stay as they are: the app and the notes
+look for them by those names.
+
 **The bit.** Register 0x28 is one little-endian bit field (`tSysConfig82` in SLVA783A, the 0x28 table in
 SLVUAH7). TrySRCSupport is bit 42, "Type-C State Machine supports Try.SRC and Try.SNKWait": bit 2 of the
 byte at 0x28F9, the bit the patch clears. The dock's whole value `8d 03 3f 15 2e 0c 15 2a` decodes with

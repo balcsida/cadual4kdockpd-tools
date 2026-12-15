@@ -75,7 +75,7 @@ Match each command constant found here against the dispatcher in file 1. A comma
 
 ## 3. TI image: `seg5-ti-tps65982-image.bin` (168,580 bytes)
 
-This is the Cable Matters dock's TPS65982 image, not yours. Use it to learn the layout.
+This is the Cable Matters dock's TPS65983B image, not yours. Use it to learn the layout.
 
 Layout (measured):
 
@@ -96,7 +96,8 @@ To disassemble the application:
 - Add uninitialised memory blocks as references demand them. Words pointing at 0x2000xxxx and 0x2800xxxx
   are common (assumed: the chip's ROM and peripherals; not in this file).
 
-TI's strings (`Texas Instruments`, `TPS65982`) sit at file offset 0x2839, inside the boot header.
+TI's strings (`TPS65983B`, `Texas Instruments`, then a link to TI's TPS65982 product page) start at file
+offset 0x282F, inside the boot header.
 
 ## 4. Your dock's management chip: `itec-mcu-code-02AA-3BA9.bin` (14,592 bytes)
 
