@@ -229,6 +229,16 @@ Read: the TPS65982 datasheet (SLVSD02E), "TPS6598x FW Update From Embedded Contr
 (SLVC639D: Python scripts, described in SLVA701). The scripts' headers allow redistribution and use with
 or without modification.
 
+**The chip.** The dock's firmware names its controller TPS65983B, not TPS65982 as earlier notes here
+said: `TPS65983B` at 0x282F in the configuration block (inside the range read byte-exact from the
+dock), and `TPS65983 HW     FW0001.38.06 ZTBT1` in the application. The management chip's firmware in
+the Cable Matters updater logs `TPS65983B PD1 'PASS'`. The only 65982 references are the link to TI's
+TPS65982 product page in the same configuration block and a `TPS65982_Initial` log string. The marking
+on the chip has not been checked. The documents above are the TPS65982's; the TPS65983B is its
+successor, and the register values decoded below fit their layout. The file names
+`tps65982-image-1.38.6.bin` and `seg5-ti-tps65982-image.bin` stay as they are: the app and the notes
+look for them by those names.
+
 **The bit.** Register 0x28 is one little-endian bit field (`tSysConfig82` in SLVA783A, the 0x28 table in
 SLVUAH7). TrySRCSupport is bit 42, "Type-C State Machine supports Try.SRC and Try.SNKWait": bit 2 of the
 byte at 0x28F9, the bit the patch clears. The dock's whole value `8d 03 3f 15 2e 0c 15 2a` decodes with
@@ -287,3 +297,30 @@ Not known: whether the dock's board connects the controller's endpoint to the ca
 when it sees Rd on both (a debug accessory) it puts its SWD debug interface on the SBU pins. So a flash
 programmer on the flash chip is not the only conceivable way back. This has not been tried, and no
 public tool that would rewrite the flash over that interface is known here.
+
+## Newer TI firmware (searched on 2026-12-15, web only)
+
+None found. 1.38.06 is the highest version of the dock's firmware line named anywhere public.
+
+- TI ships the TPS65983B firmware in two branches. The generic base image, paired with TI's TPS65983B
+  application customization GUI 3.17, is 1.38.06; versions seen in that branch: 1.31.04, 1.36, 1.38.01,
+  1.38.06. The other branch is for Intel's Thunderbolt 3 reference designs: 4.x (PD 2.0) and 6.x (PD 3.0),
+  highest seen 6.67 with GUI 4.14. Those come with the Thunderbolt settings already set, and this dock has
+  Thunderbolt mode off (register 0x52 above), so they are not an upgrade for it.
+- TI marks the chip "not recommended for new designs". Its firmware is not public: it is requested on the
+  [product page](https://www.ti.com/product/TPS65983B) and served from a secure folder.
+  [TPS6598X-CONFIG](https://www.ti.com/tool/TPS6598X-CONFIG) (01.00.0A.0E, April 2023) does not list the
+  TPS65983B.
+- [E2E 1236187](https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/1236187/tps65983b-negotiation-issue-in-specific-laptop):
+  another old dock on 1.38.06 has a negotiation problem with one laptop, and the poster asks whether the
+  TPS65982's newer firmware could run on the TPS65983B. No answer was visible.
+- Cable Matters still offers `DUD15X0D1_Update_E108.exe` (E109 bundle, TI 1.38.6) for its 202054
+  ([KB 129](https://kb.cablematters.com/index.php?View=entry&EntryID=129)); no newer updater for this
+  platform was found. i-tec has no firmware download for the CADUAL4KDOCKPD.
+
+Evidence level: e2e.ti.com and kb.cablematters.com refused the automated fetch, so the E2E points above
+come from search-engine summaries of threads 860767, 1231379, 883239, 811545, 744271 and 1236187, not
+from reading them. Worth opening by hand: 1236187, to see whether TI answered.
+
+Try.SRC is in the configuration block, not in TI's code. A newer base image would not change the loop by
+itself: it boots with whatever configuration the dock maker builds into it.

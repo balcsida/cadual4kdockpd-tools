@@ -13,7 +13,7 @@ Not affiliated with i-tec, Good Way, Texas Instruments, Genesys Logic or Cable M
   USB, no charging.
 - The outcome follows who becomes the power source first: when the dock is first, it works; when the Mac
   is first, it loops. Updating the dock's two USB hubs from firmware 93.05 to 93.92 did not change this.
-- The cause is one setting, Try.SRC, in the dock's TI TPS65982 power controller. The app switches it
+- The cause is one setting, Try.SRC, in the dock's TI TPS65983B power controller. The app switches it
   off, over USB, through the dock's own management chip.
 - With that one bit cleared, 20 of 20 plug-ins connected on the tested unit, on three Mac ports,
   including 7 that started with the Mac as the power source. An unpatched second unit looped on 5 of 7
@@ -84,7 +84,7 @@ The command line, what is checked before anything is erased, and how to build th
 | `dock-capture/sampler.py`, `mark.sh`, `replugs.py` and the other scripts next to them | Mac-side capture (USB, power and port-controller state at 4 Hz) and its analysis |
 | `dock-capture/gw-updater/PROTOCOL.md` | USB HID protocol of the dock's management chip (Good Way, `065f:f60f`), how the power controller's flash was read and written through it, and the run sheet |
 | `dock-capture/gw-updater/GHIDRA.md` | How to load the firmware files into Ghidra |
-| `dock-capture/gw-updater/tools/` | Read-only query tools, the TPS65982 image checker and patcher, the flash write tool and its offline rehearsal |
+| `dock-capture/gw-updater/tools/` | Read-only query tools, the TI image checker and patcher, the flash write tool and its offline rehearsal |
 | `cadual4kdockpd-patch/` | The app and its command-line tool: a Rust engine with a SwiftUI window for macOS and a Win32 window for Windows. Its README has the command line, what is checked before anything is erased, the tests and how to build |
 
 ## Not in this repository
